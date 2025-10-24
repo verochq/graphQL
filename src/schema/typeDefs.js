@@ -6,6 +6,35 @@ const typeDefs = gql`
     movie(id: ID!): Movie
     movies(filter: MovieFilter, page: Int = 1): [Movie!]!
     myFavorites: [Favorite!]!
+    tvShow(id: ID!): TVShow
+    searchMedia(query: String!): [MediaItem!]!
+  }
+
+  interface MediaItem {
+    id: ID!
+    title: String!
+    overview: String
+    posterPath: String
+    releaseDate: String
+  }
+
+  type Movie implements MediaItem {
+    id: ID!
+    title: String!
+    overview: String
+    posterPath: String
+    releaseDate: String
+    genreIds: [Int!]!
+  }
+  
+  type TVShow implements MediaItem {
+    id: ID!
+    title: String!
+    overview: String
+    posterPath: String
+    releaseDate: String
+    firstAirDate: String
+    lastAirDate: String
   }
 
   enum Genre {
@@ -33,15 +62,6 @@ const typeDefs = gql`
   type Mutation {
     addFavorite(input: AddFavoriteInput!): Favorite
     removeFavorite(id: ID!): Boolean!
-  }
-
-  type Movie {
-    id: ID!
-    title: String!
-    overview: String
-    releaseDate: String
-    posterPath: String
-    genreIds: [Int!]!
   }
 
   input MovieFilter {
