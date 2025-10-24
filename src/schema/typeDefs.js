@@ -4,9 +4,20 @@ const typeDefs = gql`
   type Query {
     hello: String
     movie(id: ID!): Movie
+    movies(filter: MovieFilter, page: Int = 1): [Movie!]!
     myFavorites: [Favorite!]!
   }
 
+  enum Genre {
+    ACTION
+    ANIMATION
+    COMEDY
+    DRAMA
+    ROMANCE
+    SCIENCE_FICTION
+    THRILLER
+  }
+  
   type Favorite {
     id: ID!
     movieId: ID! 
@@ -30,6 +41,13 @@ const typeDefs = gql`
     overview: String
     releaseDate: String
     posterPath: String
+    genreIds: [Int!]!
+  }
+
+  input MovieFilter {
+    genre: Genre
+    minRating: Float
+    year: Int
   }
 `;
 

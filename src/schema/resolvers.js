@@ -1,5 +1,9 @@
-import {  addFavoriteMovie, getFavorites, removeFavoriteMovie } from "../data/favorites.js";
-import { getMovieById } from "../services/tmdbService.js";
+import {
+  addFavoriteMovie,
+  getFavorites,
+  removeFavoriteMovie,
+} from "../data/favorites.js";
+import { getMovieById, getMovies } from "../services/tmdbService.js";
 
 const resolvers = {
   Query: {
@@ -18,6 +22,18 @@ const resolvers = {
 
     myFavorites: () => {
       return getFavorites();
+    },
+
+    movies: async (_, { filter, page = 1 }) => {
+      const results = await getMovies(filter, page);
+      return results.map((movie) => ({
+        id: movie.id.toString(),
+        title: movie.title,
+        overview: movie.overview,
+        releaseDate: movie.release_date,
+        posterPath: movie.poster_path,
+        genreIds: movie.genre_ids,
+      }));
     },
   },
 

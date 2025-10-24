@@ -1,0 +1,9 @@
+export const GENRE_MAP = {
+  ACTION: 28,
+  ANIMATION: 16,
+  COMEDY: 35,
+  DRAMA: 18,
+  ROMANCE: 10749,
+  SCIENCE_FICTION: 878,
+  THRILLER: 53,
+};
