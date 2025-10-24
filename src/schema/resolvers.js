@@ -12,7 +12,7 @@ import {
 
 const resolvers = {
   Query: {
-    hello: () => "Hola desde mi servidor GraphQL",
+    hello: () => "Hello GraphQL",
 
     movie: async (_, { id }) => {
       const tmdbData = await getMovieById(id);
@@ -66,7 +66,7 @@ const resolvers = {
           .map((item) => {
             if (item.media_type === "movie") {
               const genreIds = Array.isArray(item.genre_ids)
-                ? item.genre_ids.map((id) => parseInt(id) || 0)
+                ? item.genre_ids
                 : [];
 
               return {
@@ -93,7 +93,6 @@ const resolvers = {
             }
             return null;
           })
-          .filter(Boolean);
       } catch (error) {
         console.error("Error in searchMedia:", error.message);
         return [];

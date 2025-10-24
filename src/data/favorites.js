@@ -19,6 +19,6 @@ export function getFavorites() {
 export function removeFavoriteMovie(movieId) {
   const newFavorites = favorites.filter(favorite => favorite.id !== movieId);
   favorites = newFavorites;
-  console.log( `Se quito la pelicula ${movieId}`);
+  console.log( `The movie ${movieId} was removed`);
   return true;
 }

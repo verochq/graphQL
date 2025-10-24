@@ -10,6 +10,13 @@ const typeDefs = gql`
     searchMedia(query: String!): [MediaItem!]!
   }
 
+  type Mutation {
+    addFavorite(input: AddFavoriteInput!): Favorite
+    removeFavorite(id: ID!): Boolean!
+  }
+
+  ##############
+  # WE CAN APPLY INTERFACES
   interface MediaItem {
     id: ID!
     title: String!
@@ -37,6 +44,18 @@ const typeDefs = gql`
     lastAirDate: String
   }
 
+  ##############
+  # WE USE TYPES
+
+  type Favorite {
+    id: ID!
+    movieId: ID! 
+    title: String!
+    addedAt: String!
+  }
+
+  ##############
+  # WE CAN USE ENUMS
   enum Genre {
     ACTION
     ANIMATION
@@ -46,28 +65,18 @@ const typeDefs = gql`
     SCIENCE_FICTION
     THRILLER
   }
-  
-  type Favorite {
-    id: ID!
-    movieId: ID! 
-    title: String!
-    addedAt: String!
-  }
 
-  input AddFavoriteInput {
-    movieId: ID!
-    title: String!
-  }
-
-  type Mutation {
-    addFavorite(input: AddFavoriteInput!): Favorite
-    removeFavorite(id: ID!): Boolean!
-  }
-
+  ###################
+  # WE USE INPUTS
   input MovieFilter {
     genre: Genre
     minRating: Float
     year: Int
+  }
+
+   input AddFavoriteInput {
+  movieId: ID!
+    title: String!
   }
 `;
 
