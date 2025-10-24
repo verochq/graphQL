@@ -4,6 +4,7 @@ const typeDefs = gql`
   type Query {
     hello: String
     movie(id: ID!): Movie
+    myFavorites: [Favorite!]!
   }
 
   type Favorite {
@@ -19,8 +20,8 @@ const typeDefs = gql`
   }
 
   type Mutation {
-    addFavorite($input: AddFavoriteInput!): Favorite
-    removeFavorite($id: ID!): Boolean!
+    addFavorite(input: AddFavoriteInput!): Favorite
+    removeFavorite(id: ID!): Boolean!
   }
 
   type Movie {

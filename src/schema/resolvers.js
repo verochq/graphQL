@@ -1,8 +1,9 @@
-import { getMovieById } from '../services/tmdbService.js';
+import {  addFavoriteMovie, getFavorites, removeFavoriteMovie } from "../data/favorites.js";
+import { getMovieById } from "../services/tmdbService.js";
 
 const resolvers = {
   Query: {
-    hello: () => 'Hola desde mi servidor GraphQL',
+    hello: () => "Hola desde mi servidor GraphQL",
 
     movie: async (_, { id }) => {
       const tmdbData = await getMovieById(id);
@@ -13,6 +14,21 @@ const resolvers = {
         releaseDate: tmdbData.release_date,
         posterPath: tmdbData.poster_path,
       };
+    },
+
+    myFavorites: () => {
+      return getFavorites();
+    },
+  },
+
+  Mutation: {
+    addFavorite: (_, { input }) => {
+      const { movieId, title } = input;
+      return addFavoriteMovie(movieId, title);
+    },
+
+    removeFavorite: (_, { id }) => {
+      return removeFavoriteMovie(id);
     },
   },
 };
